@@ -86,6 +86,7 @@ foreach ($client->paymentLinks->listAutoPaging(['limit' => 100]) as $link) {
 | `paymentLinks->list(array $params = [])` | `GET /v1/payment-links` | `payment_links:read` | params: `page`, `limit` |
 | `paymentLinks->listAutoPaging(array $params = [])` | — | `payment_links:read` | `Generator<PaymentLink>` |
 | `paymentLinks->create(array $params, ?string $idempotencyKey = null)` | `POST /v1/payment-links` | `payment_links:write` | idempotent |
+| `paymentLinks->update(int $id, array $params)` | `PUT /v1/payment-links/{id}` | `payment_links:write` | replaces the record: fields left out are cleared |
 | `paymentLinks->deactivate(int $id)` | `PUT /v1/payment-links/{id}/deactivate` | `payment_links:write` | returns raw `{status, message}` array |
 | `invoices->list(array $params = [])` | `GET /v1/invoices` | `invoices:read` | params: `page`, `limit`, `status` |
 | `invoices->listAutoPaging(array $params = [])` | — | `invoices:read` | `Generator<Invoice>` |
@@ -98,6 +99,22 @@ foreach ($client->paymentLinks->listAutoPaging(['limit' => 100]) as $link) {
 | `customers->list(array $params = [])` | `GET /v1/customers` | `customers:read` | params: `page`, `limit`, `search` |
 | `customers->listAutoPaging(array $params = [])` | — | `customers:read` | `Generator<Customer>` |
 | `customers->create(array $params, ?string $idempotencyKey = null)` | `POST /v1/customers` | `customers:write` | idempotent |
+| `customers->update(int $id, array $params)` | `PUT /v1/customers/{id}` | `customers:write` | replaces the record: fields left out are cleared |
+
+`paymentLinks->update()` and `customers->update()` replace the record: any field you leave out is
+cleared, so pass the current value of everything you want to keep. The one exception
+is a payment link's `product_id`, which stays as it is when you leave it out (`0` goes
+back to your default product). A link's amount, asset and currency can't be changed
+after it is created.
+
+```php
+$client->customers->update($customer->id, [
+    'email' => $customer->email,
+    'name'  => $customer->name,
+    'phone' => '+2348012345678',
+    'notes' => $customer->notes,
+]);
+```
 
 ### Examples
 

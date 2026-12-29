@@ -13,7 +13,7 @@ use Asher\Util;
  * Asher.
  *
  * Requires the `customers:read` scope for {@see self::list()} and
- * `customers:write` for {@see self::create()}.
+ * `customers:write` for {@see self::create()} / {@see self::update()}.
  */
 final class CustomerService extends AbstractService
 {
@@ -62,6 +62,22 @@ final class CustomerService extends AbstractService
             body: $params,
             idempotencyKey: $idempotencyKey ?? Util::uuid4(),
         );
+
+        return Customer::fromArray($response['customer']);
+    }
+
+    /**
+     * `PUT /v1/customers/{id}` — replaces a customer's details.
+     *
+     * Any field you leave out is cleared, so pass the current value of
+     * everything you want to keep.
+     *
+     * @param int $id
+     * @param array<string, mixed> $params Fields: `email` (required), `name`, `phone`, `notes`.
+     */
+    public function update(int $id, array $params): Customer
+    {
+        $response = $this->http->requestJson('PUT', sprintf('/v1/customers/%d', $id), body: $params);
 
         return Customer::fromArray($response['customer']);
     }
