@@ -12,7 +12,7 @@ use Asher\Util;
  * `$client->paymentLinks` — shareable checkout links.
  *
  * Requires the `payment_links:read` scope for {@see self::list()} and
- * `payment_links:write` for {@see self::create()} / {@see self::deactivate()}.
+ * `payment_links:write` for {@see self::create()} / {@see self::update()} / {@see self::deactivate()}.
  */
 final class PaymentLinkService extends AbstractService
 {
@@ -65,6 +65,26 @@ final class PaymentLinkService extends AbstractService
             body: $params,
             idempotencyKey: $idempotencyKey ?? Util::uuid4(),
         );
+
+        return PaymentLink::fromArray($response['payment_link']);
+    }
+
+    /**
+     * `PUT /v1/payment-links/{id}` — replaces a payment link's details.
+     *
+     * Any field you leave out is cleared (leaving out `expires_at` removes the
+     * expiry), so pass the current value of everything you want to keep. The
+     * one exception is `product_id`: left out, the link keeps its product; `0`
+     * goes back to your default product. The amount, asset and currency can't
+     * be changed.
+     *
+     * @param int $id
+     * @param array<string, mixed> $params Fields: `title` (required), `expires_at`, `min_amount`,
+     *     `max_amount`, `description`, `redirect_url`, `product_id`.
+     */
+    public function update(int $id, array $params): PaymentLink
+    {
+        $response = $this->http->requestJson('PUT', sprintf('/v1/payment-links/%d', $id), body: $params);
 
         return PaymentLink::fromArray($response['payment_link']);
     }
