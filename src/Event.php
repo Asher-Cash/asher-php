@@ -25,6 +25,8 @@ final class Event
         public readonly string $rawType,
         public readonly \DateTimeImmutable $created,
         public readonly array $data,
+        /** True for real payments, false for test mode. */
+        public readonly ?bool $livemode,
     ) {
     }
 
@@ -41,6 +43,7 @@ final class Event
             rawType: $rawType,
             created: (new \DateTimeImmutable())->setTimestamp((int) ($raw['created'] ?? 0)),
             data: is_array($raw['data'] ?? null) ? $raw['data'] : [],
+            livemode: isset($raw['livemode']) ? (bool) $raw['livemode'] : null,
         );
     }
 }

@@ -8,8 +8,20 @@ heavyweight dependencies.
 
 ## Installation
 
+Add the GitHub repository to your `composer.json`:
+
+```json
+{
+    "repositories": [
+        { "type": "vcs", "url": "https://github.com/Asher-Cash/asher-php" }
+    ]
+}
+```
+
+Then install it:
+
 ```bash
-composer require asher/asher-php
+composer require asher/asher-php:dev-main
 ```
 
 ## Quickstart

@@ -33,6 +33,9 @@ final class Invoice
         public readonly ?string $customerEmail,
         public readonly string $businessName,
         public readonly \DateTimeImmutable $createdAt,
+        /** The product shown at checkout. Null means your account's default product. */
+        public readonly ?int $productId = null,
+        public readonly ?string $productName = null,
     ) {
     }
 
@@ -57,6 +60,8 @@ final class Invoice
             customerEmail: Util::nullableString($data['customer_email'] ?? null),
             businessName: (string) $data['business_name'],
             createdAt: Util::parseDateTime($data['created_at'] ?? null) ?? new \DateTimeImmutable('@0'),
+            productId: Util::nullableInt($data['product_id'] ?? null),
+            productName: Util::nullableString($data['product_name'] ?? null),
         );
     }
 }
