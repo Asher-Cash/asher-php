@@ -22,6 +22,8 @@ final class Customer
         public readonly int $transactionCount,
         public readonly ?\DateTimeImmutable $lastTransactionAt,
         public readonly \DateTimeImmutable $createdAt,
+        /** Total in your account's currency. Null when no payment has a local value. */
+        public readonly ?float $totalSpentLocal = null,
     ) {
     }
 
@@ -40,6 +42,7 @@ final class Customer
             transactionCount: (int) $data['transaction_count'],
             lastTransactionAt: Util::parseDateTime($data['last_transaction_at'] ?? null),
             createdAt: Util::parseDateTime($data['created_at'] ?? null) ?? new \DateTimeImmutable('@0'),
+            totalSpentLocal: Util::nullableFloat($data['total_spent_local'] ?? null),
         );
     }
 }

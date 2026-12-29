@@ -33,6 +33,9 @@ final class PaymentLink
         public readonly string $source,
         public readonly float $totalCollected,
         public readonly \DateTimeImmutable $createdAt,
+        /** The product shown at checkout. Null means your account's default product. */
+        public readonly ?int $productId = null,
+        public readonly ?string $productName = null,
     ) {
     }
 
@@ -62,6 +65,8 @@ final class PaymentLink
             source: (string) $data['source'],
             totalCollected: (float) $data['total_collected'],
             createdAt: Util::parseDateTime($data['created_at'] ?? null) ?? new \DateTimeImmutable('@0'),
+            productId: Util::nullableInt($data['product_id'] ?? null),
+            productName: Util::nullableString($data['product_name'] ?? null),
         );
     }
 }

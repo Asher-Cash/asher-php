@@ -53,7 +53,8 @@ final class PaymentLinkService extends AbstractService
      *     `amount` (nullable float — omit for merchant-sets-amount-at-checkout),
      *     `asset_id`, `currency`, `expires_at` (ISO datetime), `min_amount`,
      *     `max_amount`, `description`, `redirect_url`, `is_fixed_amount`,
-     *     `is_single_use`, `is_recurring`.
+     *     `is_single_use`, `is_recurring`, `product_id` (which of your
+     *     products to show at checkout; omit to use your default product).
      * @param string|null $idempotencyKey Overrides the auto-generated UUID v4.
      */
     public function create(array $params = [], ?string $idempotencyKey = null): PaymentLink

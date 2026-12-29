@@ -52,7 +52,10 @@ final class InvoiceService extends AbstractService
      *
      * @param array<string, mixed> $params Fields: `notes`, `amount`
      *     (required), `due_date` (ISO date), `asset_id`, `customer_name`
-     *     (required), `customer_email`.
+     *     (required), `customer_email`, `currency` (optional; amounts are
+     *     always in your account's currency, so if sent it must match it),
+     *     `product_id` (which of your products to show at checkout; omit to
+     *     use your default product).
      * @param string|null $idempotencyKey Overrides the auto-generated UUID v4.
      */
     public function create(array $params = [], ?string $idempotencyKey = null): Invoice
@@ -73,6 +76,8 @@ final class InvoiceService extends AbstractService
      * Only invoices in `DRAFT` status can be edited; the API returns a 400
      * (`InvalidRequestException`) otherwise. The SDK doesn't special-case
      * this client-side — let the API's error surface.
+     *
+     * Omit `product_id` to keep the current product; 0 goes back to the default.
      *
      * @param array<string, mixed> $params
      */
